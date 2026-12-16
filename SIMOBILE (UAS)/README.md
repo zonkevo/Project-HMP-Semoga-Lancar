@@ -89,7 +89,7 @@ Anda dapat memilih **Opsi A (XAMPP Lokal)** untuk pengembangan/demo cepat di lap
 
 ---
 
-## Build & Deploy PWA (Tugas 7 — Sesuai Materi Week 12)
+## Build & Deploy PWA (Tugas 7)
 
 > Service Worker hanya aktif pada build produksi (`ionic build --prod`), bukan `ionic serve`.
 
