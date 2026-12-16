@@ -1,0 +1,48 @@
+<app-header title="Lokasi Cabang" [showBackButton]="true" defaultHref="/tabs/dashboard">
+  <ion-button end-buttons fill="clear" color="light" (click)="cariLokasiSaya()">
+    <ion-icon slot="icon-only" name="navigate-outline"></ion-icon>
+  </ion-button>
+</app-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="sedangMemuat" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat peta lokasi cabang...</p>
+  </div>
+
+  <ng-container *ngIf="!sedangMemuat">
+    <div id="map-cabang"></div>
+
+    <div class="ion-padding">
+      <ion-button expand="block" fill="outline" color="primary" (click)="cariLokasiSaya()">
+        <ion-icon slot="start" name="navigate-outline"></ion-icon>
+        Temukan Cabang Terdekat dari Lokasi Saya
+      </ion-button>
+
+      <ion-card *ngIf="cabangTerdekatNama" color="success" class="ion-no-margin ion-margin-top">
+        <ion-card-content>
+          <strong>Cabang Terdekat:</strong> {{ cabangTerdekatNama }} ({{ jarakTerdekatKm }} km)
+        </ion-card-content>
+      </ion-card>
+
+      <h3 class="ion-margin-top">Daftar Cabang Toko Makmur Jaya</h3>
+      <p style="font-size: 13px; color: var(--ion-color-medium); margin-top: 0;">
+        Ketuk marker pada peta atau pilih cabang di bawah untuk melihat detail lokasi dan jam operasional.
+      </p>
+
+      <ion-card *ngFor="let cabang of daftarCabang" button (click)="fokusKeCabang(cabang)" class="cabang-card">
+        <ion-card-header>
+          <ion-card-title style="font-size: 16px;">
+            <ion-icon name="storefront-outline" color="primary"></ion-icon>
+            {{ cabang.nama }}
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p><ion-icon name="location-outline"></ion-icon> {{ cabang.alamat }}</p>
+          <p><ion-icon name="time-outline"></ion-icon> {{ cabang.jamOperasional }}</p>
+          <p *ngIf="cabang.telepon"><ion-icon name="call-outline"></ion-icon> {{ cabang.telepon }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ng-container>
+</ion-content>

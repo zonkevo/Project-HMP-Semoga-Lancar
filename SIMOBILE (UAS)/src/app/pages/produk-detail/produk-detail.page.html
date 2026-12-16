@@ -1,0 +1,74 @@
+<app-header title="Detail Produk" [showBackButton]="true" defaultHref="/tabs/produk"></app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Loading Indicator -->
+  <div *ngIf="sedangMemuat" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat detail produk...</p>
+  </div>
+
+  <!-- Banner Offline / Error -->
+  <ion-card *ngIf="!sedangMemuat && pesanError" [color]="dariCache ? 'warning' : 'danger'" class="ion-no-margin ion-margin-bottom">
+    <ion-card-content style="display: flex; align-items: center; gap: 10px;">
+      <ion-icon [name]="dariCache ? 'cloud-offline-outline' : 'alert-circle-outline'" size="large"></ion-icon>
+      <p style="margin: 0; font-size: 13px; flex: 1;">{{ pesanError }}</p>
+      <ion-button fill="clear" size="small" color="dark" (click)="muatProduk()">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ng-container *ngIf="!sedangMemuat && produk">
+    <img
+      *ngIf="produk.gambar && !gambarGagal; else noImage"
+      [src]="produk.gambar"
+      [alt]="produk.nama"
+      class="gambar-detail"
+      (error)="onGambarError()" />
+    <ng-template #noImage>
+      <div class="no-image-detail">
+        <ion-icon name="image-outline"></ion-icon>
+      </div>
+    </ng-template>
+
+    <h1>{{ produk.nama }}</h1>
+    <ion-chip color="medium">{{ produk.kategori }}</ion-chip>
+
+    <ion-list lines="full" class="ion-margin-top">
+      <ion-item>
+        <ion-label>Harga Beli</ion-label>
+        <ion-note slot="end">Rp {{ produk.hargaBeli | number }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Harga Jual</ion-label>
+        <ion-note slot="end">Rp {{ produk.hargaJual | number }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Keuntungan / item</ion-label>
+        <ion-note slot="end" color="success">Rp {{ keuntunganPerItem | number }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Stok Tersisa</ion-label>
+        <ion-note slot="end" [color]="produk.stok === 0 ? 'danger' : 'dark'">
+          {{ produk.stok === 0 ? 'Habis' : produk.stok }}
+        </ion-note>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" color="warning" class="ion-margin-top" (click)="bukaEdit()">
+      <ion-icon slot="start" name="create-outline"></ion-icon>
+      Edit Produk
+    </ion-button>
+
+    <ion-button expand="block" color="danger" fill="outline" class="ion-margin-top" (click)="konfirmasiHapus()">
+      <ion-icon slot="start" name="trash-outline"></ion-icon>
+      Hapus Produk
+    </ion-button>
+  </ng-container>
+
+  <app-empty-state
+    *ngIf="!sedangMemuat && !produk"
+    icon="alert-circle-outline"
+    pesan="Produk tidak ditemukan.">
+  </app-empty-state>
+</ion-content>

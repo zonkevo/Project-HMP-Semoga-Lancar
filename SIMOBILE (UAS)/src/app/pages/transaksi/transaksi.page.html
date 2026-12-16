@@ -1,0 +1,84 @@
+<app-header title="Keranjang" [showMenuButton]="true">
+  <ion-button end-buttons fill="clear" color="light" (click)="bukaRiwayat()">
+    <ion-icon slot="icon-only" name="time-outline"></ion-icon>
+  </ion-button>
+</app-header>
+
+<ion-content [fullscreen]="true">
+  <ng-container *ngIf="items.length > 0">
+    <ion-list>
+      <!-- Swipe-to-delete: geser item ke kiri untuk memunculkan opsi kurang/tambah/hapus -->
+      <ion-item-sliding *ngFor="let item of items">
+        <ion-item lines="full">
+          <ion-label>
+            <h2>{{ item.produk.nama }}</h2>
+            <p>Rp {{ item.produk.hargaJual | number }} &times; {{ item.qty }}</p>
+          </ion-label>
+          <ion-note slot="end" class="subtotal">
+            Rp {{ item.produk.hargaJual * item.qty | number }}
+          </ion-note>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="medium" (click)="kurangiQty(item.produk.id)">
+            <ion-icon slot="icon-only" name="remove-outline"></ion-icon>
+          </ion-item-option>
+          <ion-item-option color="primary" (click)="tambahQty(item.produk.id)">
+            <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+          </ion-item-option>
+          <ion-item-option color="danger" (click)="hapusItem(item.produk.id)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+
+    <!-- Data Pelanggan & Pembayaran (disimpan sebagai Nested JSON di server) -->
+    <ion-card class="ion-margin">
+      <ion-card-header>
+        <ion-card-subtitle>Data Pelanggan &amp; Pembayaran</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="stacked">Nama Pelanggan</ion-label>
+          <ion-input [(ngModel)]="namaPelanggan" placeholder="Pelanggan Umum"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">No. HP (Opsional)</ion-label>
+          <ion-input [(ngModel)]="noHpPelanggan" placeholder="08..."></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Alamat / Catatan</ion-label>
+          <ion-input [(ngModel)]="alamatPelanggan" placeholder="Pembelian Langsung di Toko"></ion-input>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-label position="stacked">Metode Pembayaran</ion-label>
+          <ion-select [(ngModel)]="metodePembayaran">
+            <ion-select-option value="Tunai">Tunai</ion-select-option>
+            <ion-select-option value="QRIS">QRIS</ion-select-option>
+            <ion-select-option value="Transfer">Transfer Bank</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+
+  <app-empty-state
+    *ngIf="items.length === 0"
+    icon="cart-outline"
+    pesan="Keranjang masih kosong. Yuk tambahkan barang dari halaman Produk.">
+  </app-empty-state>
+</ion-content>
+
+<ion-footer *ngIf="items.length > 0">
+  <ion-toolbar>
+    <div class="ringkasan-total ion-padding-horizontal">
+      <span>Total Belanja</span>
+      <strong>Rp {{ getTotalHarga() | number }}</strong>
+    </div>
+    <ion-button expand="block" class="ion-margin-horizontal ion-margin-bottom" (click)="konfirmasiTransaksi()">
+      <ion-icon slot="start" name="checkmark-done-outline"></ion-icon>
+      Konfirmasi Transaksi
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

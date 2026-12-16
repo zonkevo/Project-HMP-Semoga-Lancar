@@ -1,0 +1,64 @@
+<app-header title="Dashboard" [showMenuButton]="true"></app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="muatData($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <h2>Halo, Bu Marni 👋</h2>
+  <p>Ringkasan Toko Makmur Jaya, {{ tanggalHariIni | date:'fullDate' }}</p>
+
+  <!-- Banner Offline / Error API -->
+  <ion-card *ngIf="pesanError" [color]="dariCache ? 'warning' : 'danger'" class="ion-no-margin ion-margin-bottom">
+    <ion-card-content class="ion-align-items-center" style="display: flex; gap: 10px;">
+      <ion-icon [name]="dariCache ? 'cloud-offline-outline' : 'alert-circle-outline'" size="large"></ion-icon>
+      <div style="flex: 1;">
+        <p style="margin: 0; font-size: 13px;">{{ pesanError }}</p>
+      </div>
+      <ion-button fill="clear" size="small" color="dark" (click)="muatData()">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="sedangMemuat" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat ringkasan data...</p>
+  </div>
+
+  <ng-container *ngIf="!sedangMemuat">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-card class="summary-card summary-card-produk">
+            <ion-card-content>
+              <div class="summary-number">{{ totalProduk }}</div>
+              <div class="summary-label">Jumlah Produk</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card class="summary-card summary-card-transaksi">
+            <ion-card-content>
+              <div class="summary-number">{{ totalTransaksiHariIni }}</div>
+              <div class="summary-label">Transaksi Hari Ini</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-button expand="block" fill="outline" color="primary" class="ion-margin-vertical" (click)="bukaPetaCabang()">
+      <ion-icon slot="start" name="map-outline"></ion-icon>
+      Lihat Peta Lokasi Cabang Toko
+    </ion-button>
+
+    <h3 *ngIf="produkTerlaris">Produk Paling Laku</h3>
+    <app-product-card
+      *ngIf="produkTerlaris"
+      [produk]="produkTerlaris"
+      (tap)="bukaDetailTerlaris($event)">
+    </app-product-card>
+  </ng-container>
+</ion-content>

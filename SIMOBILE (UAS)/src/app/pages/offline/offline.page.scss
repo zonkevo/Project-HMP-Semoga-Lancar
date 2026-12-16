@@ -1,0 +1,25 @@
+.offline-box {
+  max-width: 360px;
+  margin: 40px auto 0;
+
+  .offline-icon {
+    font-size: 72px;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    line-height: 1.6;
+  }
+
+  .waktu-sinkron {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+}

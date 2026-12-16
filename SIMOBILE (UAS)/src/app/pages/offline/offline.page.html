@@ -1,0 +1,28 @@
+<app-header title="Mode Offline" [showBackButton]="true" defaultHref="/tabs/dashboard"></app-header>
+
+<ion-content class="ion-padding ion-text-center">
+  <div class="offline-box">
+    <ion-icon name="cloud-offline-outline" color="warning" class="offline-icon"></ion-icon>
+    <h2>Anda Sedang Offline</h2>
+    <p>
+      Koneksi internet sedang tidak tersedia. SIMOBILE tetap dapat menampilkan daftar produk terakhir yang tersimpan di IndexedDB perangkat Anda.
+    </p>
+
+    <ion-chip color="primary" *ngIf="jumlahCacheProduk > 0">
+      <ion-label>{{ jumlahCacheProduk }} produk tersimpan di cache lokal</ion-label>
+    </ion-chip>
+    <p *ngIf="waktuSinkron" class="waktu-sinkron">
+      Sinkronisasi terakhir: {{ waktuSinkron | date:'dd MMM yyyy, HH:mm' }}
+    </p>
+
+    <ion-button expand="block" color="primary" class="ion-margin-top" (click)="cobaMuatUlang()">
+      <ion-icon slot="start" name="refresh-outline"></ion-icon>
+      Coba Hubungkan Ulang
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" color="primary" class="ion-margin-top" (click)="lihatProdukOffline()">
+      <ion-icon slot="start" name="cube-outline"></ion-icon>
+      Lihat Daftar Produk Tersimpan
+    </ion-button>
+  </div>
+</ion-content>
